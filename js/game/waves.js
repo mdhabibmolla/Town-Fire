@@ -56,7 +56,7 @@ function start(){
   maxHp=100+25*save.up.health;hp=maxHp;kills=0;$('feed').textContent='';$('nums').textContent='';score=0;earned=0;wave=1;timeLeft=90;waveT=0;
   pos.set(0,0,14);me.g.rotation.y=Math.PI;yaw=0;pitch=.02;crouchOn=false;running=false;glooN=3+(ch().gloo||0);gloos=[];glooAim=false;ghost=null;vest=0;helmet=0;bagLv=0;reserve=36;healT=0;near=null;zoneWave=0;$('booyah').hidden=true;br=save.mode==='br';LIM=24;floors=[];rides=[];extraOff();ren.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));resize();para=null;chute.visible=plane.visible=false;dealt=0;scene.fog.far=90;zone.position.set(0,7,0);sun.position.set(-14,26,10);sun.target.position.set(0,0,0);sun.target.updateMatrixWorld();if(!br){decorate();spawnLoot();}$('bgloo').classList.remove('on');$('take').hidden=true;if(br)spawnLoot();forest();$('gn').textContent=glooN;aimX=aimY=lockT=landT=air=0;crouch=0;scoped=false;reloadT=cool=0;firing=false;
   setScope(false);['bhide','bfire','bfire2'].forEach(i=>$(i).classList.remove('on'));
-  $('menu').hidden=true;$('shop').hidden=true;$('pause').hidden=true;$('hud').hidden=false;playing=true;paused=false;if(br)brStart();else startWave();applyGfx();setFists(false);
+  $('menu').hidden=true;$('pause').hidden=true;$('hud').hidden=false;playing=true;paused=false;if(br)brStart();else startWave();applyGfx();setFists(false);
 }
 function toMenu(text){
   playing=false;paused=false;firing=false;setScope(false);$('hud').hidden=true;$('pause').hidden=true;$('menu').hidden=false;

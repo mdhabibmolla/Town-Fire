@@ -4,7 +4,7 @@ pScene.background=new T.Color(0x141a2e);
 pScene.add(new T.HemisphereLight(0xdfe6ff,0x2a2030,1));
 const pSun=new T.DirectionalLight(0xffe0b0,.8);pSun.position.set(3,4,5);pScene.add(pSun);
 const stand=new T.Mesh(new T.CylinderGeometry(1,1.15,.15,40),mat(0xffbe1a));stand.position.y=-.1;pScene.add(stand);
-let storeOpen=false,pItem=null,pTab='char',pSel='rafi',spinAt=null;
+let storeOpen=false,mine=false,pItem=null,pTab='char',pSel='rafi',spinAt=null;
 const TABS={char:['চরিত্র',CHARS,'char'],skin:['পোশাক',SKINS,'skin'],gskin:['বন্দুক স্কিন',GSKINS,'gskin'],gun:['বন্দুক',GUNS,'gun'],ups:['পাওয়ার',UPS]};
 const el=document.createElement('div');el.id='store';el.hidden=true;
 el.innerHTML='<div id="stl"><div id="sth"><button id="stx">‹ ফিরুন</button><b id="stc"></b></div><nav id="stt"></nav><div id="stg"></div></div><div id="sti"><h2></h2><p></p><button id="stb"></button></div>';
@@ -38,12 +38,12 @@ function detail(){
   b.textContent=!save.own[pSel]?'🪙 '+it.price+' কিনুন':eq(slot)===pSel?'✔ লাগানো আছে':slot==='gskin'?GUNS[save.gun].n+'-এ লাগান':'লাগান';
 }
 function drawStore(){
-  $('stc').textContent='🪙 '+save.coins;
+  $('stc').textContent=(mine?'আমার জিনিস':'স্টোর')+'  🪙 '+save.coins;
   $('stt').innerHTML='';$('stg').innerHTML='';
   const add=(box,text,on,fn)=>{const b=document.createElement('button');b.innerHTML=text;b.className=on?'on':'';b.onclick=fn;$(box).appendChild(b);};
-  for(const t in TABS)add('stt',TABS[t][0],t===pTab,()=>{pTab=t;pSel=t==='ups'?'armor':eq(TABS[t][2]);drawStore();preview();});
+  for(const t in TABS)if(!(mine&&t==='ups'))add('stt',TABS[t][0],t===pTab,()=>{pTab=t;pSel=t==='ups'?'armor':eq(TABS[t][2]);drawStore();preview();});
   const table=TABS[pTab][1];
-  for(const k of pTab==='ups'?[...Object.keys(UPS),'med']:Object.keys(table)){
+  for(const k of pTab==='ups'?[...Object.keys(UPS),'med']:Object.keys(table).filter(k=>!mine||save.own[k])){
     const it=table[k]||{n:'Medkit'},slot=TABS[pTab][2];
     const tag=!slot?'':!save.own[k]?'🔒 '+it.price:eq(slot)===k?'✔':'';
     const col=it.c?'<i style="background:#'+it.c[0].toString(16).padStart(6,'0')+'"></i>':'';
@@ -63,13 +63,12 @@ $('stb').onclick=()=>{
   }
   store();renderMenus();drawStore();
 };
-function openStore(tab){
-  storeOpen=true;el.hidden=false;$('menu').hidden=true;pTab=tab;pSel=eq(TABS[tab][2]);drawStore();preview();
+function openStore(tab,own){
+  mine=own;storeOpen=true;el.hidden=false;$('menu').hidden=true;pTab=tab;pSel=eq(TABS[tab][2]);drawStore();preview();
 }
 $('stx').onclick=()=>{storeOpen=false;el.hidden=true;$('menu').hidden=false;renderMenus();};
-for(const[id,tab]of[['shopbtn','char'],['invbtn','skin']]){
-  const old=$(id),b=old.cloneNode(true);old.replaceWith(b);b.onclick=()=>openStore(tab);
-}
+$('shopbtn').onclick=()=>openStore('char',false);
+$('invbtn').onclick=()=>openStore('skin',true);
 el.addEventListener('pointerdown',e=>{if(e.target===el)spinAt=pt(e).x;});
 el.addEventListener('pointermove',e=>{if(spinAt===null||!pItem)return;const x=pt(e).x;pItem.rotation.y+=(x-spinAt)*.012;spinAt=x;});
 window.addEventListener('pointerup',()=>{spinAt=null;});

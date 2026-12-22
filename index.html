@@ -48,19 +48,13 @@
   <div class="ov" id="menu">
     <div id="ltop"><h1>GOLI GOLI</h1><span class="coins">🪙 <span class="bal">0</span></span><button class="alt" id="mbtn">📋 মিশন</button></div>
     <div id="mlist" hidden></div>
-    <div id="lside"><button class="alt" id="shopbtn">🛒 Store</button><button class="alt" id="invbtn">🎒 Amar jinish</button><button class="alt" id="hudbtn">🎮 Custom HUD</button><button class="alt" id="diffbtn"></button><button class="alt" id="gfxbtn"></button></div>
+    <div id="lside"><button class="alt" id="shopbtn">🛒 স্টোর</button><button class="alt" id="invbtn">🎒 আমার জিনিস</button><button class="alt" id="hudbtn">🎮 HUD সাজান</button><button class="alt" id="diffbtn"></button><button class="alt" id="gfxbtn"></button></div>
     <div id="pick" hidden><h2>Map</h2><div class="grid" id="maps"></div><h2>Mode</h2><div class="grid" id="modes"></div></div>
     <button class="alt" id="daily"></button>
     <div id="loadout"></div>
     <div id="lgo"><p id="intro"></p><input id="pname" maxlength="12" placeholder="আপনার নাম"><button class="alt" id="pickbtn"></button><button class="go" id="go">Shuru</button></div>
   </div>
   <div id="booyah" hidden><h1 id="rtitle"></h1><p id="bsub"></p><button class="go" id="bok">Lobby</button></div>
-  <div class="ov" id="shop" hidden>
-    <div class="row"><h1>DOKAN</h1><span class="coins">🪙 <span class="bal">0</span></span><button class="go" id="back">Fire jan</button></div>
-    <p id="shopmsg">Coin shudhu khele pawa jay, asol taka lage na.</p>
-    <nav id="tabs"><button data-t="guns">Bonduk</button><button data-t="skins">Character</button><button data-t="ups">Power</button><button data-t="inv">Amar jinish</button></nav>
-    <div class="grid" id="guns"></div><div class="grid" id="skins"></div><div class="grid" id="ups"></div><div class="grid" id="inv"></div>
-  </div>
   <div class="ov" id="pause" hidden><h1>Pause</h1><p><label>Sensitivity <b id="sv"></b><br><input type="range" id="sens" min="0.4" max="2.5" step="0.1" style="width:min(320px,80%);touch-action:pan-x"></label><br><label>Scope <b id="svS"></b><br><input type="range" id="sensS" min="0.4" max="2.5" step="0.1" style="width:min(320px,80%);touch-action:pan-x"></label><br><button class="alt" id="aimbtn"></button></p><span class="row" style="justify-content:flex-start"><button class="go" id="resume">Cholte thakuk</button><button class="alt" id="hudbtn2">HUD sajan</button><button class="alt" id="quit">Main menu</button></span></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -88,13 +82,13 @@
 <script src="js/game/update.js"></script>
 <script src="js/ui/camera.js"></script>
 <script src="js/ui/hud.js"></script>
+<script src="js/game/skills.js"></script>
+<script src="js/game/missions.js"></script>
 <script src="js/ui/controls.js"></script>
 <script src="js/ui/hud-editor.js"></script>
 <script src="js/game/fists.js"></script>
 <script src="js/data/store-items.js"></script>
 <script src="js/ui/menus.js"></script>
-<script src="js/game/skills.js"></script>
-<script src="js/game/missions.js"></script>
 <script src="js/ui/store.js"></script>
 </body>
 </html>

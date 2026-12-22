@@ -21,3 +21,4 @@
 #mlist div{padding:6px 0;border-bottom:1px solid #ffffff22}
 #mlist b{float:right;color:var(--gold)}
 #pname{padding:6px 10px;background:#070b12cc;border:1px solid #ffffff55;color:#fff;font:inherit;user-select:text}
+#lside button{width:170px;text-align:left;padding:10px 14px;background:linear-gradient(90deg,#0a0f18f2,#0a0f1855);border:0;border-left:4px solid var(--gold);color:#fff}

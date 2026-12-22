@@ -10,3 +10,6 @@
 #sti{position:absolute;right:12px;bottom:10px;width:40%;text-align:center;pointer-events:none}
 #sti h2{margin:0;font-size:24px}#sti p{margin:2px 0 8px;color:#9fe8ff}
 #store #stb{pointer-events:auto;background:linear-gradient(#ffd45a,#f08a00);color:#1a1000;border:0;padding:9px 30px;font-size:17px}
+#stg button{border-radius:10px;border:1px solid #ffffff33;background:linear-gradient(160deg,#27324a,#0d1220)}
+#stg button.on{border:2px solid var(--gold);box-shadow:0 0 14px #ffbe1a88}
+#stb{background:linear-gradient(#ffe27a,#f08a00);color:#2a1600;font-weight:700}
