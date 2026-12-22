@@ -8,10 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: goli-goli-3d
+        working-directory: Town-Fire
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q goli-goli-3d-app-v7.zip
+      - run: unzip -q townfire.zip
         working-directory: ${{ github.workspace }}
       - uses: actions/setup-node@v4
         with:
