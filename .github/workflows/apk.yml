@@ -3,12 +3,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-
 jobs:
   apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: goli-goli-3d
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -q goli-goli-3d-app-v7.zip
+        working-directory: ${{ github.workspace }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -16,25 +20,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Game files (offline)
-        run: |
-          mkdir www
-          cp -r index.html css js www/
-          curl -fL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o www/js/three.min.js
-          sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#js/three.min.js#' www/index.html
-      - name: Android project
-        run: |
-          npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "Town Fire" com.townfire.game --web-dir www
+      - run: npm install
+      - run: |
+          mkdir -p www/lib
+          cp node_modules/three/build/three.min.js www/lib/
+          cp node_modules/three/examples/js/loaders/GLTFLoader.js node_modules/three/examples/js/utils/SkeletonUtils.js www/lib/
+          cp -r node_modules/@fontsource/bungee www/lib/bungee
+          cp -r node_modules/@fontsource/barlow-condensed www/lib/barlow
+          cp -r node_modules/@fontsource/hind-siliguri www/lib/hind
+      - run: |
           npx cap add android
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<activity#<activity android:screenOrientation="sensorLandscape"#' $M
-          sed -i 's#</manifest>#<uses-permission android:name="android.permission.VIBRATE" /></manifest>#' $M
-          sed -i '/<style name="AppTheme.NoActionBar/a <item name="android:windowFullscreen">true</item>' android/app/src/main/res/values/styles.xml
-      - name: Build
-        run: cd android && ./gradlew assembleDebug
+          cp native/MainActivity.java android/app/src/main/java/com/goligoli/game/MainActivity.java
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Town-Fire-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: goli-goli-apk
+          path: goli-goli-3d/android/app/build/outputs/apk/debug/app-debug.apk
