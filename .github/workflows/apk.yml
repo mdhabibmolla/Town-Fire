@@ -36,4 +36,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: goli-goli-apk
-          path: goli-goli-3d/android/app/build/outputs/apk/debug/app-debug.apk
+          path: Town-Fire/android/app/build/outputs/apk/debug/app-debug.apk
