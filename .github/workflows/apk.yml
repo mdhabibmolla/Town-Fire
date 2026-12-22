@@ -27,7 +27,6 @@ jobs:
           cp node_modules/three/examples/js/loaders/GLTFLoader.js node_modules/three/examples/js/utils/SkeletonUtils.js www/lib/
           cp -r node_modules/@fontsource/bungee www/lib/bungee
           cp -r node_modules/@fontsource/barlow-condensed www/lib/barlow
-          cp -r node_modules/@fontsource/hind-siliguri www/lib/hind
       - run: |
           npx cap add android
           cp native/MainActivity.java android/app/src/main/java/com/goligoli/game/MainActivity.java
